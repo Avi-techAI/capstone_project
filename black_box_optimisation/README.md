@@ -30,22 +30,38 @@ For Weeks 1 to 7 I used one method for all eight functions: a Gaussian Process w
 
 The weekly notes record which method was used for each function and why.
 
-## Best result so far (after Week 7)
+## Best result so far (after Week 8)
 
 | Function | Best output | Week found | From starting data |
 |---|---|---|---|
 | F1 | 1.70e-05 | 7 | 7.71e-16 |
 | F2 | 0.6965 | 1 | 0.6112 |
-| F3 | -0.0165 | 5 | -0.0348 |
-| F4 | 0.6716 | 6 | -4.0255 |
-| F5 | 5652.15 | 7 | 1088.86 |
+| F3 | -0.0140 | 8 | -0.0348 |
+| F4 | 0.7055 | 8 | -4.0255 |
+| F5 | 8662.41 | 8 | 1088.86 |
 | F6 | -0.4142 | 4 | -0.7143 |
 | F7 | 2.1315 | 6 | 1.3650 |
 | F8 | 9.94614 | 7 | 9.5985 |
 
-F5 is now 5.2 times its starting value and F1 has risen by eleven orders of magnitude. F2, F3, F6 and F7 have settled and their remaining gains are small.
+F5 is now 8.0 times its starting value and F1 has risen by eleven orders of magnitude. F2, F6, F7 and F8 have settled and their remaining gains are small.
 
 ![Best output so far for each function](figures/01_convergence.png)
+
+## Strategy by week
+
+| Week | Method | Explore or exploit | Main lesson |
+|---|---|---|---|
+| 1 | Sent the best starting point of each function again | Baseline | F2 gave 0.6965 against 0.6112 for the same point, so F2 is noisy |
+| 2 | Gaussian Process (Matern 2.5) with Expected Improvement | Mostly exploit, probes on F1 and F2 | F4 rose from -4.03 to 0.26 and F8 to 9.93; the F1 step went the wrong way |
+| 3 | Same model, checked by leave one out testing | Exploit, with a new area tested on F1 | F6 rose from -0.70 to -0.42 and F4 to 0.55 |
+| 4 | Same model plus a log curve for F1; final points by judgement | Mostly exploit | F7 jumped to 2.08; a small F4 step dropped 0.55 to 0.38, so the F4 top is narrow |
+| 5 | Same model; asked if one more point near the best was still useful | 4 exploit, 4 explore | New bests on F3, F4, F5 and F7; F1 came back negative |
+| 6 | Same model plus a noise check from repeated points | 5 exploit, F1 explore, F2 repeat, F3 one input test | Noise is only large on F2, F6 and F3; the middle of F1 is negative |
+| 7 | Matern 1.5 against Matern 2.5, kernel chosen per function | 5 exploit, F2 explore, F3 and F4 tests | F1, F5 and F8 new bests; changing two F3 inputs at once taught me nothing |
+| 8 | Ten model types and an honest week by week test; model, test or trend per function | Mixed: models, trends, one input tests and a far point on F6 | Leave one out scores were too high; Random Forest found the F4 best; F5 reached 8662 at the corner |
+| 9 | Honest test with seven weeks; both Matern kernels checked on every point | 6 one input tests, F2 explore in a gap on the good ridge, F1 curve | Waiting for outputs |
+
+More detail is in each week's file below, in [`docs/datasheet.md`](docs/datasheet.md) for the data and in [`docs/model_card.md`](docs/model_card.md) for the method.
 
 ## Weekly notes
 
@@ -59,6 +75,7 @@ Each week has its own file with the inputs, the outputs, what I learned and the 
 * [Week 6](Week_6_Progress.md)
 * [Week 7](Week_7_Progress.md)
 * [Week 8](Week_8_Progress.md)
+* [Week 9](Week_9_Progress.md)
 
 ## Files in this repository
 
@@ -67,6 +84,8 @@ Each week has its own file with the inputs, the outputs, what I learned and the 
 | `submissions.json` | Every weekly input and output, and the reason for each choice |
 | `visualise_progress.py` | Fits the models and draws every chart in `figures/` |
 | `figures/` | Progress charts, model quality and input sensitivity |
+| `docs/datasheet.md` | What the data holds, how it was collected and its limits |
+| `docs/model_card.md` | How I choose each week's inputs, how well it works and its limits |
 | `initial_data/` | The starting data given by the course |
 
 To redraw the charts, run:

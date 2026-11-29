@@ -2,7 +2,7 @@
 
 **Cohort:** IMP-PCMLAI-26-06 | **Student:** Avi Thakur
 **Course:** Imperial College London Professional Certificate in ML and AI
-**Status:** I have chosen my Week 8 inputs but I have not submitted them yet. I will record the outputs in section 8 when the portal replies.
+**Status:** I submitted my Week 8 inputs and recorded the outputs in section 8.
 
 ---
 
@@ -160,11 +160,13 @@ The F1 curve fits two points with three settings and does not match Week 5, so i
 
 | Function | Output received | Better than best so far? | New best |
 |---|---|---|---|
-| F1 | | | |
-| F2 | | | |
-| F3 | | | |
-| F4 | | | |
-| F5 | | | |
-| F6 | | | |
-| F7 | | | |
-| F8 | | | |
+| F1 | 1.40e-05 | No, below 1.70e-05 | 1.70e-05 (W7) |
+| F2 | 0.6140 | No, below 0.6965 | 0.6965 (W1) |
+| F3 | -0.0140 | Yes, up from -0.0165 | -0.0140 (W8) |
+| F4 | 0.7055 | Yes, up from 0.6716 | 0.7055 (W8) |
+| F5 | 8662.41 | Yes, up from 5652.15 | 8662.41 (W8) |
+| F6 | -2.1532 | No, below -0.4142 | -0.4142 (W4) |
+| F7 | 1.3203 | No, below 2.1315 | 2.1315 (W6) |
+| F8 | 9.93081 | No, below 9.94614 | 9.94614 (W7) |
+
+Three of eight improved: F3, F4 and F5. What each result taught me is in Week_9_Progress.md.
