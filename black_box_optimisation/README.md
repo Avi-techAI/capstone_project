@@ -18,6 +18,17 @@ There are eight unknown functions, from 2 to 8 inputs each. Every input is a num
 | F7 | 6 | Tuning six settings of a machine learning model. |
 | F8 | 8 | Tuning eight settings of a machine learning model. |
 
+## Objective
+
+My objective is to find the input that gives the highest output for each of the eight functions within the weekly query budget. All eight are maximisation problems. The course marks my reasoning each week, not only the best value, so for every query I record the method, whether it explores or exploits, what the result taught me and my plan for the next round.
+
+## Inputs and outputs
+
+* **Starting data.** The course gave me a small set of known points for each function: 10 for F1 and F2, 15 for F3, 20 for F5 and F6, 30 for F4 and F7, and 40 for F8. These sit in `initial_data/`.
+* **Input I send.** One point per function each week. Each value is between 0 and 1 and is written to six decimal places, joined by hyphens. For example, a 2 input point looks like `0.689353-0.670647`.
+* **Output I receive.** One number per function, the value of the unknown function at that point. Higher is better for all eight.
+* **Record.** Every input, output and the reason for each choice is stored in `submissions.json`, and each week has its own progress file.
+
 ## My method
 
 For Weeks 1 to 7 I used one method for all eight functions: a Gaussian Process with a Matern kernel and Expected Improvement. From Week 8 I use a different method for each function, chosen by how well that method is shown to work on that function.
