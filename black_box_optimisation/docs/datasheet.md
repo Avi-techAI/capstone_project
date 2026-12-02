@@ -60,6 +60,6 @@ In total there are 175 starting points and 64 weekly points with outputs. The We
 
 ## Distribution and maintenance
 
-* The data is in my GitHub repository: the starting data in `initial_data/` and every weekly record in `submissions.json`.
-* I add each week's output to `submissions.json` when it arrives. I check every weekly input and output against the portal text with a script before I upload.
+* The data is in my GitHub repository: the starting data in `data/initial_data/` and every weekly record in `data/submissions.json`.
+* I add each week's output to `data/submissions.json` when it arrives. I check every weekly input and output against the portal text with a script before I upload.
 * The challenge runs to 13 weekly submissions, so the record will grow to 13 weekly points per function.

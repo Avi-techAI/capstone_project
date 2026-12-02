@@ -3,18 +3,19 @@ Black Box Capstone Project - progress visualisation
 Cohort IMP-PCMLAI-26-06 | Avi Thakur
 
 Regenerates every figure from two sources:
-  initial_data/function_N/*.npy   (course-provided starting data)
-  submissions.json                (our weekly inputs and outputs)
+  data/initial_data/function_N/*.npy   (starting data from the course)
+  data/submissions.json                (my weekly inputs and outputs)
 
-Usage:
-    python visualise_progress.py
+Usage (from the repository folder):
+    python scripts/visualise_progress.py
 
-Each week: add the new output to submissions.json, re-run this script.
+Each week: add the new output to data/submissions.json, then run this script again.
 All figures are written to figures/.
 """
 
 import json
 import os
+import sys
 import warnings
 
 import matplotlib
@@ -30,9 +31,9 @@ from sklearn.gaussian_process.kernels import Matern, WhiteKernel
 
 warnings.filterwarnings("ignore")
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "initial_data")
-FIGS = os.path.join(HERE, "figures")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+from common import FIGS, INITIAL as DATA, SUBMISSIONS, TRANSFORM, rank_gauss, standardise, transform  # noqa: E402
+
 os.makedirs(FIGS, exist_ok=True)
 
 # House style
@@ -59,7 +60,7 @@ plt.rcParams.update({
 # ---------------------------------------------------------------- data loading
 
 def load_all():
-    with open(os.path.join(HERE, "submissions.json")) as fh:
+    with open(SUBMISSIONS) as fh:
         sub = json.load(fh)
     out = {}
     for i in range(1, 9):
@@ -82,40 +83,8 @@ def load_all():
 
 # ---------------------------------------------------------------- GP machinery
 
-def rank_gauss(y):
-    """Monotone rank -> normal score. Preserves argmax, removes scale pathology."""
-    n = len(y)
-    r = np.argsort(np.argsort(y))
-    return norm.ppf((r + 0.5) / n)
-
-
-def standardise(y):
-    """Plain z-score. Keeps magnitude information that rank_gauss discards."""
-    return (y - y.mean()) / y.std()
-
-
-# Output transform chosen per function by cross-validation, not assumed.
-# Selection metric: Spearman(true y, leave-one-out prediction). That metric is
-# comparable across transforms because every transform here is monotone, so it
-# preserves ordering. R2 is NOT comparable across transforms - a transform that
-# compresses variance inflates it.
-#
-# Measured Spearman (raw vs rank):
-#   F1 -0.118 / +0.555   F2 +0.645 / +0.645   F3 +0.535 / +0.753
-#   F4 +0.975 / +0.902   F5 +0.566 / +0.475   F6 +0.738 / +0.864
-#   F7 +0.491 / +0.773   F8 +0.983 / +0.973
-#
-# Rank wins where the output scale is pathological or heavily skewed (F1 spans
-# 1e-124 to 1e-16). Raw wins where magnitude carries real signal, most
-# importantly F5, whose range 0.11 to 1088 means a rank transform throws away
-# the fact that its best point is an order of magnitude above the rest.
-TRANSFORM = {"F1": "rank", "F2": "raw", "F3": "rank", "F4": "raw",
-             "F5": "raw", "F6": "rank", "F7": "rank", "F8": "raw"}
-
-
-def transform(key, y):
-    """Apply the cross-validated transform for this function."""
-    return rank_gauss(y) if TRANSFORM.get(key, "rank") == "rank" else standardise(y)
+# rank_gauss, standardise, TRANSFORM and transform now live in src/common.py,
+# so every script uses the same versions.
 
 
 def make_gp(d):

@@ -1,0 +1,24 @@
+F1 n=13 LOO Spearman lin 0.39 gp 0.29 nn 0.35 | class BA logreg 0.50 svm 0.33 nn 0.83
+   best x [0.715 0.709] grad [1.08 1.18] agree [1. 1.]
+   W4 move [-0.018 -0.027] grad.move -0.051 W4 out 5.6565292970445165e-06 best before 3.843061229702468e-10
+F2 n=13 LOO Spearman lin 0.66 gp 0.70 nn 0.71 | class BA logreg 0.50 svm 0.50 nn 0.76
+   best x [0.703 0.927] grad [7.83 7.41] agree [1. 1.]
+   W4 move [ 0.002 -0.367] grad.move -2.696 W4 out 0.5260547755120459 best before 0.6965076134420598
+F3 n=18 LOO Spearman lin 0.04 gp 0.78 nn 0.26 | class BA logreg 0.50 svm 0.56 nn 0.82
+   best x [0.615 0.7   0.384] grad [-0.4   0.73 -0.02] agree [1.  1.  0.8]
+   W4 move [-0.055 -0.04  -0.012] grad.move -0.007 W4 out -0.020594862512314165 best before -0.016605463076023043
+F4 n=33 LOO Spearman lin 0.52 gp 0.98 nn 0.93 | class BA logreg 0.50 svm 0.85 nn 0.76
+   best x [0.41  0.417 0.352 0.434] grad [-0.1  -0.08 -0.21 -0.16] agree [1.  0.6 0.7 0.8]
+   W4 move [-0.004 -0.003 -0.008  0.004] grad.move 0.002 W4 out 0.38369936231290724 best before 0.5540052945268212
+F5 n=23 LOO Spearman lin 0.70 gp 0.62 nn 0.76 | class BA logreg 0.67 svm 0.92 nn 0.92
+   best x [0.15 1.   1.   1.  ] grad [-0.3  -0.6  -0.13  1.73] agree [0.9 0.9 0.9 1. ]
+   W4 move [-0.07  0.    0.    0.  ] grad.move 0.021 W4 out 4440.8118590482745 best before 4443.1070487147545
+F6 n=23 LOO Spearman lin 0.62 gp 0.79 nn 0.78 | class BA logreg 0.50 svm 0.83 nn 0.83
+   best x [0.65 0.23 0.65 0.77 0.03] grad [-2.8   0.9  -0.85 -0.12 -1.25] agree [1.  1.  1.  0.8 1. ]
+   W4 move [-0.065  0.085 -0.085  0.06  -0.03 ] grad.move 0.361 W4 out -0.41417099616718206 best before -0.42419604452352777
+F7 n=33 LOO Spearman lin 0.45 gp 0.75 nn 0.83 | class BA logreg 0.56 svm 0.62 nn 0.71
+   best x [0.    0.118 0.8   0.321 0.317 0.894] grad [ 0.13 -0.1  -1.14  0.31 -0.28  0.47] agree [1.  1.  1.  0.9 0.9 1. ]
+   W4 move [ 0.     0.082 -0.08  -0.011  0.013 -0.084] grad.move 0.037 W4 out 2.081815768046747 best before 1.5280610395790293
+F8 n=43 LOO Spearman lin 0.92 gp 0.99 nn 0.98 | class BA logreg 0.68 svm 0.68 nn 0.76
+   best x [0.125 0.06  0.16  0.    1.    0.49  0.2   0.47 ] grad [-0.64 -0.11 -0.18  0.16  0.46 -0.16 -0.54  0.34] agree [1.  0.9 1.  1.  1.  1.  1.  1. ]
+   W4 move [0.001 0.02  0.006 0.    0.    0.013 0.028 0.062] grad.move -0.0 W4 out 9.9453207999995 best before 9.9436601999995

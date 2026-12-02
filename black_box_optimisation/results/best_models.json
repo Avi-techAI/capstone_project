@@ -1,0 +1,1 @@
+{"F1": ["ExtraTrees", "GradBoost", "KNN-5"], "F2": ["ExtraTrees", "RandomForest", "GradBoost"], "F3": ["GP-Matern", "GP-RBF", "ExtraTrees"], "F4": ["GP-RatQuad", "Poly2-Ridge", "GP-Matern"], "F5": ["GP-Matern", "ExtraTrees", "GP-RBF"], "F6": ["SVR-RBF", "GP-RatQuad", "MLP-net"], "F7": ["SVR-RBF", "GP-RatQuad", "KNN-5"], "F8": ["Poly2-Ridge", "GP-RBF", "GP-Matern"]}
