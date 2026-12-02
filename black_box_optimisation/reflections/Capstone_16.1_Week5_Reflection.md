@@ -21,7 +21,7 @@ A deeper network learns more but costs more. Week 5 showed the same trade off. T
 
 ## 5. Framework: prototype or production?
 
-In Week 5 my approach was closer to rapid prototyping, like PyTorch. I changed my checks each week and blended candidates by judgement. Since then I have moved to a more structured design: one data file (submissions.json), a fixed honest test of each model on earlier weeks only, and scripts in my GitHub repository that others can rerun.
+In Week 5 my approach was closer to rapid prototyping, like PyTorch. I changed my checks each week and blended candidates by judgement. Next I want a more structured design, closer to production: one data file (submissions.json), a fixed test that scores each model the same way every week, and scripts in my GitHub repository that others can rerun.
 
 ## 6. Benchmarks from real use cases
 
