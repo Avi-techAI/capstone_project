@@ -2,7 +2,7 @@
 
 **Cohort:** IMP-PCMLAI-26-06 | **Student:** Avi Thakur
 **Course:** Imperial College London Professional Certificate in ML and AI
-**Status:** I have chosen my Week 7 inputs but I have not submitted them yet. I will record the outputs in section 8 when the portal replies.
+**Status:** I submitted my Week 7 inputs and recorded the outputs in section 8. My Week 8 plan is in Week_8_Progress.md.
 
 ---
 
@@ -132,11 +132,11 @@ The F3 ridge slope of 0.15 comes from a small gain in one test score, so the rid
 
 | Function | Output received | Better than best so far? | New best |
 |---|---|---|---|
-| F1 | | | |
-| F2 | | | |
-| F3 | | | |
-| F4 | | | |
-| F5 | | | |
-| F6 | | | |
-| F7 | | | |
-| F8 | | | |
+| F1 | 1.70e-05 | Yes, about 3 times the old best | 1.70e-05 (W7) |
+| F2 | -0.0086 | No, explore point (the x1 gap is empty) | 0.6965 (W1) |
+| F3 | -0.0221 | No | -0.0165 (W5) |
+| F4 | 0.6310 | No, down about 6% | 0.6716 (W6) |
+| F5 | 5652.15 | Yes, up about 20.8% | 5652.15 (W7) |
+| F6 | -0.4233 | No, inside the noise | -0.4142 (W4) |
+| F7 | 2.1010 | No, down about 1.4% | 2.1315 (W6) |
+| F8 | 9.9461 | Yes, up 0.0008 | 9.9461 (W7) |
