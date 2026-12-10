@@ -2,6 +2,7 @@
 
 **Cohort:** IMP-PCMLAI-26-06 | **Student:** Avi Thakur
 **Course:** Imperial College London Professional Certificate in ML and AI
+**Module:** 13  (capstone Week 2 runs with Module 13)
 **Status:** I submitted my Week 2 inputs and recorded the outputs in section 8.
 
 ---

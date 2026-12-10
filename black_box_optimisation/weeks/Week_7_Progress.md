@@ -2,6 +2,7 @@
 
 **Cohort:** IMP-PCMLAI-26-06 | **Student:** Avi Thakur
 **Course:** Imperial College London Professional Certificate in ML and AI
+**Module:** 18  (capstone Week 7 runs with Module 18)
 **Status:** I submitted my Week 7 inputs and recorded the outputs in section 8. My Week 8 plan is in Week_8_Progress.md.
 
 ---

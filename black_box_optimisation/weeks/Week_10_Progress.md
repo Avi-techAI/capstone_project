@@ -2,6 +2,7 @@
 
 **Cohort:** IMP-PCMLAI-26-06 | **Student:** Avi Thakur
 **Course:** Imperial College London Professional Certificate in ML and AI
+**Module:** 21  (capstone Week 10 runs with Module 21)
 **Status:** I have chosen my Week 10 inputs but I have not submitted them yet. I will record the outputs in section 8 when the portal replies.
 
 ---

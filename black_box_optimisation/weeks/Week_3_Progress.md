@@ -3,6 +3,7 @@
 **Cohort:** IMP-PCMLAI-26-06
 **Student:** Avi Thakur
 **Course:** Imperial College London Professional Certificate in ML and AI
+**Module:** 14  (capstone Week 3 runs with Module 14)
 
 This file is my Week 3 update. I submitted my Week 3 inputs and recorded the outputs in section 8. My Week 4 plan is in Week_4_Progress.md.
 

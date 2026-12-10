@@ -38,6 +38,7 @@ For Weeks 1 to 7 I used one method for all eight functions: a Gaussian Process w
 3. I score each model the way the real task works. For each week I train only on the starting data and the earlier weeks, then predict that week's point. Leave one out testing is not safe here, because it lets a model see later weeks when it predicts an earlier one, and that makes every score look far better than it is.
 4. For each function I then choose how to decide. Where a model passes that honest test, I use it. Where no model passes, I use a designed experiment that changes one input at a time, or space filling if there is nothing left to refine. Where the raw results show a clear trend, I follow the trend and ignore the models.
 5. I check every candidate against the results I already have, and I reject any point that contradicts something I have measured directly.
+6. From Week 10 these checks run BEFORE I choose anything, through `scripts/weekly_review.py`. For each function it lists every pair of runs that differ in one input, tests whether each gain is bigger than the noise, flags trends that are running out, and names the inputs never moved near the best point. I had been choosing first and finding the gaps afterwards, which is the wrong order.
 
 The weekly notes record which method was used for each function and why. Leave one out scores in the Week 1 to 7 files are higher than the honest test scores from Week 8, so the two should not be compared directly.
 
@@ -58,40 +59,41 @@ I also tested a small neural network surrogate (one hidden layer of 16 units) on
 | F7 | 2.1737 | 9 | 1.3650 |
 | F8 | 9.95000 | 9 | 9.5985 |
 
-F5 is now 8.0 times its starting value and F1 has risen by eleven orders of magnitude. F2, F6, F7 and F8 have settled and their remaining gains are small.
+F5 is now 8.0 times its starting value and F1 has risen by eleven orders of magnitude. F6 broke a five week plateau in Week 9 by changing one input, and F7 is still moving. F2 has not improved since Week 1 and its noise of 0.043 is as large as the gains left in it. F4 and F8 are close to settled, with F8 now gaining in the third decimal.
 
 ![Best output so far for each function](figures/01_convergence.png)
 
 ## Strategy by week
 
-| Week | Method | Explore or exploit | Main lesson |
-|---|---|---|---|
-| 1 | Sent the best starting point of each function again | Baseline | F2 gave 0.6965 against 0.6112 for the same point, so F2 is noisy |
-| 2 | Gaussian Process (Matern 2.5) with Expected Improvement | Mostly exploit, probes on F1 and F2 | F4 rose from -4.03 to 0.26 and F8 to 9.93; the F1 step went the wrong way |
-| 3 | Same model, checked by leave one out testing | Exploit, with a new area tested on F1 | F6 rose from -0.70 to -0.42 and F4 to 0.55 |
-| 4 | Same model plus a log curve for F1; final points by judgement | Mostly exploit | F7 jumped to 2.08; a small F4 step dropped 0.55 to 0.38, so the F4 top is narrow |
-| 5 | Same model; asked if one more point near the best was still useful | 4 exploit, 4 explore | New bests on F3, F4, F5 and F7; F1 came back negative |
-| 6 | Same model plus a noise check from repeated points | 5 exploit, F1 explore, F2 repeat, F3 one input test | Noise is only large on F2, F6 and F3; the middle of F1 is negative |
-| 7 | Matern 1.5 against Matern 2.5, kernel chosen per function | 5 exploit, F2 explore, F3 and F4 tests | F1, F5 and F8 new bests; changing two F3 inputs at once taught me nothing |
-| 8 | Ten model types and an honest week by week test; model, test or trend per function | Mixed: models, trends, one input tests and a far point on F6 | Leave one out scores were too high; Random Forest found the F4 best; F5 reached 8662 at the corner |
-| 9 | Honest test with seven weeks; both Matern kernels checked on every point | 6 one input tests, F2 explore in a gap on the good ridge, F1 curve | Waiting for outputs |
+| Week | Module | Method | Explore or exploit | Main lesson |
+|---|---|---|---|---|
+| 1 | 12 | Sent the best starting point of each function again | Baseline | F2 gave 0.6965 against 0.6112 for the same point, so F2 is noisy |
+| 2 | 13 | Gaussian Process (Matern 2.5) with Expected Improvement | Mostly exploit, probes on F1 and F2 | F4 rose from -4.03 to 0.26 and F8 to 9.93; the F1 step went the wrong way |
+| 3 | 14 | Same model, checked by leave one out testing | Exploit, with a new area tested on F1 | F6 rose from -0.70 to -0.42 and F4 to 0.55 |
+| 4 | 15 | Same model plus a log curve for F1; final points by judgement | Mostly exploit | F7 jumped to 2.08; a small F4 step dropped 0.55 to 0.38, so the F4 top is narrow |
+| 5 | 16 | Same model; asked if one more point near the best was still useful | 4 exploit, 4 explore | New bests on F3, F4, F5 and F7; F1 came back negative |
+| 6 | 17 | Same model plus a noise check from repeated points | 5 exploit, F1 explore, F2 repeat, F3 one input test | Noise is only large on F2, F6 and F3; the middle of F1 is negative |
+| 7 | 18 | Matern 1.5 against Matern 2.5, kernel chosen per function | 5 exploit, F2 explore, F3 and F4 tests | F1, F5 and F8 new bests; changing two F3 inputs at once taught me nothing |
+| 8 | 19 | Ten model types and an honest week by week test; model, test or trend per function | Mixed: models, trends, one input tests and a far point on F6 | Leave one out scores were too high; Random Forest found the F4 best; F5 reached 8662 at the corner |
+| 9 | 20 | Honest test with seven weeks; both Matern kernels checked on every point | 6 one input tests, F2 explore in a gap on the good ridge, F1 curve | Five new bests: F1, F3, F6, F7, F8. F6 broke a five week plateau on x1 alone. F4 fell 0.31 on a small x2 drop and F5 lost 876 when x3 left the boundary |
+| 10 | 21 | Wrote the checks into `scripts/weekly_review.py` and ran them BEFORE choosing, not after | 6 one input tests, F2 reread, F5 blind spot | Three of my first picks were wrong and the briefing caught all three: an F3 gain that was really noise, an F4 pick moving four inputs at once, and an F5 claim resting on half its inputs |
 
 More detail is in each week's file below, in [`docs/datasheet.md`](docs/datasheet.md) for the data and in [`docs/model_card.md`](docs/model_card.md) for the method.
 
 ## Weekly notes
 
-Each week has its own file with the inputs, the outputs, what I learned and the plan for the next round.
+Each week has its own file with the inputs, the outputs, what I learned and the plan for the next round. Capstone Week 1 runs with Module 12, so the module number is always the week number plus 11.
 
-* [Week 1](weeks/Week_1_Progress.md)
-* [Week 2](weeks/Week_2_Progress.md)
-* [Week 3](weeks/Week_3_Progress.md)
-* [Week 4](weeks/Week_4_Progress.md)
-* [Week 5](weeks/Week_5_Progress.md)
-* [Week 6](weeks/Week_6_Progress.md)
-* [Week 7](weeks/Week_7_Progress.md)
-* [Week 8](weeks/Week_8_Progress.md)
-* [Week 9](weeks/Week_9_Progress.md)
-* [Week 10](weeks/Week_10_Progress.md)
+* [Week 1](weeks/Week_1_Progress.md)  (Module 12)
+* [Week 2](weeks/Week_2_Progress.md)  (Module 13)
+* [Week 3](weeks/Week_3_Progress.md)  (Module 14)
+* [Week 4](weeks/Week_4_Progress.md)  (Module 15)
+* [Week 5](weeks/Week_5_Progress.md)  (Module 16)
+* [Week 6](weeks/Week_6_Progress.md)  (Module 17)
+* [Week 7](weeks/Week_7_Progress.md)  (Module 18)
+* [Week 8](weeks/Week_8_Progress.md)  (Module 19)
+* [Week 9](weeks/Week_9_Progress.md)  (Module 20)
+* [Week 10](weeks/Week_10_Progress.md)  (Module 21)
 
 ## Files in this repository
 

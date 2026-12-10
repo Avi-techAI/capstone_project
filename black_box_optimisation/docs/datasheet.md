@@ -1,65 +1,77 @@
 # Datasheet: Black Box Optimisation Capstone Data
 
 **Student:** Avi Thakur | **Cohort:** IMP-PCMLAI-26-06
-**Last updated:** after the Week 8 outputs, with the Week 9 inputs waiting for outputs
+**Last updated:** 10 December 2026, after the Week 9 outputs, with the Week 10 inputs waiting for outputs
 
-This datasheet describes the data I collected for the capstone. It follows the usual datasheet questions: why the data exists, what it holds, how I collected it, how I prepared it, how it can be used, and how I keep it up to date.
+This datasheet follows the framework from Mini-lesson 21.1. It explains why the data exists, what it holds, how I collected it, how I prepared it, how it can and cannot be used, and how I keep it up to date.
 
 ## Motivation
 
-**Why does this data exist?** The capstone gives me eight unknown functions. I cannot see inside them. Each week I can send one input point per function and get back one output value. The goal is to find the input that gives the highest output for each function. The data is my record of every query and every answer, so that I can fit models to it and so that a reader can check each decision I made.
+**Why does this data exist?** The capstone gives me eight unknown functions. I cannot see inside them. Each week I can send one input point per function and get back one output value. The goal is to find the input that gives the highest output for each function.
 
-**Who created it?** The course supplied the starting data. I created every weekly query myself and recorded the output that the course portal returned.
+**What task does it support?** It supports two tasks. First, it gives my surrogate models something to learn from when I choose the next query. Second, it lets a reader check every decision I made, because each query sits next to its output and its reason.
+
+**Who created it?** The course supplied the starting data. I chose every weekly query myself and recorded the output that the course portal returned.
 
 ## Composition
 
-**What does one record hold?** One input point (a list of numbers between 0 and 1) and one output value. In `submissions.json` each weekly record also holds a short reason for the choice.
+**What does one record hold?** One input point (a list of numbers between 0 and 0.999999) and one output value. In `data/submissions.json` each weekly record also holds a short reason for the choice.
 
-**How many records are there?**
+**Size and format.**
 
 | Function | Inputs | Starting points | Weekly points with an output | What it stands for |
 |---|---|---|---|---|
-| F1 | 2 | 10 | 8 | Finding a radiation source |
-| F2 | 2 | 10 | 8 | A noisy log likelihood |
-| F3 | 3 | 15 | 8 | Drug discovery, side effects negated |
-| F4 | 4 | 30 | 8 | Warehouse placement |
-| F5 | 4 | 20 | 8 | Chemical yield |
-| F6 | 5 | 20 | 8 | A cake recipe, negative by design |
-| F7 | 6 | 30 | 8 | Tuning six model settings |
-| F8 | 8 | 40 | 8 | Tuning eight model settings |
+| F1 | 2 | 10 | 9 | Finding a radiation source |
+| F2 | 2 | 10 | 9 | A noisy log likelihood |
+| F3 | 3 | 15 | 9 | Drug discovery, side effects negated |
+| F4 | 4 | 30 | 9 | Warehouse placement |
+| F5 | 4 | 20 | 9 | Chemical yield |
+| F6 | 5 | 20 | 9 | A cake recipe, negative by design |
+| F7 | 6 | 30 | 9 | Tuning six model settings |
+| F8 | 8 | 40 | 9 | Tuning eight model settings |
 
-In total there are 175 starting points and 64 weekly points with outputs. The Week 9 points are recorded without an output until the portal replies.
+In total there are 175 starting points and 72 weekly points with outputs. The 8 Week 10 points are stored without an output until the portal replies, so `submissions.json` holds 80 weekly records. The starting data is in NumPy (`.npy`) files and the weekly data is one JSON file.
 
-**Is anything missing or unusual?**
+**Gaps and unusual features.**
 
-* Every Week 1 input was the best starting point, sent again. So each function has one point measured twice, and F2 has its best point measured three times. I kept repeats as separate records, because the gap between readings shows the noise.
-* Noise sizes from those repeats: F2 about 0.043, F6 about 0.015, F3 and F5 about 0.0014, and close to zero for F1, F4, F7 and F8.
-* The output scales are very different. F1 runs from about 1e-124 to 1e-05 with a few negative values, while F5 runs into the thousands.
-* The points are not a random sample. Most weekly points sit close to the best area of each function, so the data is dense near the tops and thin elsewhere.
+* **Repeated points.** Every Week 1 input was the best starting point, sent again. F2 has its best point measured three times. I kept repeats as separate records, because the gap between readings shows the noise.
+* **Noise.** From those repeats I estimate the noise as about 0.043 on F2, 0.015 on F6, 0.0015 on F3 and F5, and close to zero on F1, F4, F7 and F8. Most of these come from a single pair of readings, so they are rough.
+* **Scales.** The outputs differ a lot in size. F1 runs from about 1e-124 to 3e-05 with a few negative values, while F5 runs into the thousands.
+* **Clustered sampling.** The weekly points are not a random sample. Most sit close to the best area of each function and extend it by one step each week. On F8, seven of the eight inputs have never moved near the best point. On F7 it is four of six, and on F4 three of four. These are blind spots, not confirmed optima.
 
 **Does it hold personal or sensitive data?** No. The inputs and outputs are numbers produced by the course functions.
 
 ## Collection process
 
-* The starting data came from the course as NumPy files, one input file and one output file per function.
-* Each week I chose eight points, submitted them in the portal, and copied the portal's input and output text into a folder for that week.
-* The weekly choices were made with the methods described in `docs/model_card.md` and in each week's progress file.
-* The order of collection matters. Each week's point depends on all the earlier results, which is why I test my models week by week and not with leave one out testing.
+* **Starting data.** The course gave one input file and one output file per function.
+* **Weekly queries.** Each week I chose eight points, submitted them in the portal, and copied the portal's input and output text into a folder for that week.
+* **Strategy.** In Weeks 1 to 7 a Gaussian Process with Expected Improvement guided most choices. From Week 8 I used an honest week by week model test, simple trend curves and one input tests. From Week 10 I run `scripts/weekly_review.py` before choosing. The full method is in `docs/model_card.md`.
+* **Time frame.** One round per week from October 2026, 13 rounds in total. Week 10 is the latest round.
+* **Order matters.** Each week's point depends on all the earlier results. That is why I test my models week by week and not with leave one out testing.
 
-## Preprocessing
+## Preprocessing and uses
 
-* Inputs are kept as given, between 0 and 1. The portal takes six decimals, so values at the upper edge are written as 0.999999.
+**Transformations.**
+
+* Inputs are kept as given. The portal takes six decimals, so values at the upper edge are written as 0.999999.
 * For model fitting, outputs are either standardised (minus the mean, divided by the standard deviation) or turned into ranks mapped to a normal curve. I chose between the two for each function by how well the model ordered held out points.
-* The raw outputs are never changed in the stored files. Every transform happens inside the scripts.
+* The stored raw outputs are never changed. Every transform happens inside the scripts.
 
-## Uses
+**Intended uses.**
 
-* The data is meant for fitting models of these eight functions and for checking my weekly decisions.
-* It is not suited to judging how a model works across the whole input space, because the points cluster near the best areas.
-* With 8 to 40 starting points per function and one new point each week, any model fitted to it has very little data, so all scores should be read with care.
+* Fitting models of these eight functions and choosing the next query.
+* Checking and repeating my weekly decisions.
+* Teaching examples of Bayesian optimisation with very little data.
+
+**Inappropriate uses.**
+
+* Judging how a model behaves across the whole input space, because the points cluster near the best areas.
+* Treating any single gain as real without comparing it with the noise above.
+* Drawing conclusions about real drugs, warehouses, recipes or chemical processes. The functions only stand for those tasks.
 
 ## Distribution and maintenance
 
-* The data is in my GitHub repository: the starting data in `data/initial_data/` and every weekly record in `data/submissions.json`.
-* I add each week's output to `data/submissions.json` when it arrives. I check every weekly input and output against the portal text with a script before I upload.
-* The challenge runs to 13 weekly submissions, so the record will grow to 13 weekly points per function.
+* **Where it is.** My public GitHub repository, `Avi-techAI/capstone_project`, in the `black_box_optimisation` folder. The starting data is in `data/initial_data/` and every weekly record is in `data/submissions.json`.
+* **Terms of use.** It is coursework data shared for learning and review. Peers and facilitators may read, run and reuse it with credit. The function definitions belong to the course.
+* **Who maintains it.** I do. I add each week's output when it arrives and check every input and output against the portal text with a script before I upload.
+* **Growth.** The record will grow to 13 weekly points per function, 104 in total, when the challenge ends.
