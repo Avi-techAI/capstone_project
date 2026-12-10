@@ -76,8 +76,16 @@
             0.689353,
             0.670647
           ],
-          "output": null,
+          "output": 2.713090348483393e-05,
           "basis": "Exploit: a sign changing curve fitted to Weeks 4, 5, 7 and 8 against x1 plus x2 puts the top near 1.353 and the sign change near 1.347. I stop at x1 plus x2 of 1.360, on the line from Week 7 to Week 5, to keep a margin from the sign change. The curve predicts about 2.9 times the best."
+        },
+        "10": {
+          "input": [
+            0.685206,
+            0.664594
+          ],
+          "output": null,
+          "basis": "Repeats the exact step that worked. Week 7 to Week 9 moved by (-0.004147, -0.006053) and the output rose from 1.70e-05 to 2.71e-05. This takes one more step of the same size and direction. x1+x2 lands at 1.3498, above the 1.3370 where the output was last negative, but the sign boundary is somewhere between 1.3370 and 1.3600 so this could still cross it. If it does, nothing is lost and the boundary is pinned to a range half the size."
         }
       }
     },
@@ -153,8 +161,16 @@
             0.69,
             0.33
           ],
-          "output": null,
+          "output": 0.6756521351047617,
           "basis": "Explore: a gap on the good ridge. Every run with x1 near 0.70 scored 0.53 to 0.70, but x2 between 0.124 and 0.56 is untried there. 0.21 from the nearest F2 point. Both Matern kernels predict about 0.57 to 0.58 with a range that reaches above the best. Replaced the first choice, the far point 0.999999-0.315000, where both kernels put even the top of their range far below the best."
+        },
+        "10": {
+          "input": [
+            0.69,
+            0.33
+          ],
+          "output": null,
+          "basis": "A deliberate repeat of the Week 9 point, chosen because it is the LESS certain of the two good points. For a noisy function what matters is the chance of drawing above 0.6965. The all time best point has three readings averaging 0.653, so its mean is pinned below the target and it offers about 19%. This point has one reading of 0.6757, so it is far less certain, and that gives about 37%. Being unsure is an advantage when you only need one high draw."
         }
       }
     },
@@ -239,8 +255,17 @@
             0.69,
             0.392
           ],
-          "output": null,
+          "output": -0.013711807434163942,
           "basis": "One input test: x1 and x3 held at the Week 8 best, x2 moved alone from 0.700 to 0.690. A curve through x3 of 0.376, 0.384 and 0.392 puts the x3 top near 0.390, so x3 is close to done."
+        },
+        "10": {
+          "input": [
+            0.85,
+            0.65,
+            0.392
+          ],
+          "output": null,
+          "basis": "Switching from x3 to x2, because x3 is running out. Its gains went 0.0148 then 0.0025, a six fold drop, so another x3 step would land below the 0.0015 noise and tell me nothing. x2 below 0.69 has never been tried. The evidence that lower x2 helps comes from comparing Week 4 and Week 6: Week 4 had the WORSE x3 (0.372 against 0.376) yet beat Week 6 by 0.011, and the only other difference was x2 at 0.66 instead of 0.70. x1 is held at 0.85 but is irrelevant, since 0.615 and 0.85 gave -0.01661 and -0.01650, a gap well inside the noise."
         }
       }
     },
@@ -334,8 +359,18 @@
             0.362835,
             0.424274
           ],
-          "output": null,
+          "output": 0.39335922622743213,
           "basis": "One input test: the Week 8 best with x2 moved alone from 0.3661 to 0.3340, after lowering x2 from 0.4217 to 0.3661 gained 0.034. Random Forest and Gradient Boosting predict the same value as Week 8 anywhere with x2 between 0.334 and 0.383, so the models only say stay near Week 8."
+        },
+        "10": {
+          "input": [
+            0.419463,
+            0.38,
+            0.362835,
+            0.424274
+          ],
+          "output": null,
+          "basis": "One input instead of four. My earlier pick moved all four and would not have told me which one mattered. x2 dominates this function: with everything else identical, 0.334 gives 0.3934, 0.366 gives 0.7055 and about 0.42 gives 0.63 to 0.67. It is steep below 0.366 and gentle above, so the peak sits just above 0.366. Testing 0.380."
         }
       }
     },
@@ -429,8 +464,18 @@
             0.95,
             0.999999
           ],
-          "output": null,
+          "output": 7786.3162513509205,
           "basis": "One input test: all four inputs reached the upper edge in Week 8. x3 is the one input never moved below the edge near the top, so I lower it alone to 0.95 to check the corner is the top in x3."
+        },
+        "10": {
+          "input": [
+            0.999999,
+            0.95,
+            0.999999,
+            0.999999
+          ],
+          "output": null,
+          "basis": "Replaces a far exploration point. Checking the record, x1 has been tested at five values below the boundary and x3 at one, but x2 and x4 have NEVER been tested below it while the others were at it. So the claim that the corner is a maximum rests on half the inputs. Lowering x3 to 0.95 cost 876, so x2 at 0.95 will probably cost something similar, but it has far better odds than a random far point and it closes the gap in what we know. 8662.41 is banked either way."
         }
       }
     },
@@ -533,8 +578,19 @@
             0.83,
             0.0
           ],
-          "output": null,
+          "output": -0.3408768994697087,
           "basis": "One input test: the Week 4 best with x1 moved alone from 0.585 to 0.470. The two models that pass the week by week test on F6 (Support Vector Regression 0.68, Rational Quadratic 0.54) both put x1 near 0.47."
+        },
+        "10": {
+          "input": [
+            0.36,
+            0.315,
+            0.565,
+            0.83,
+            0.0
+          ],
+          "output": null,
+          "basis": "Follows the strongest real signal of the week. Week 9 moved x1 alone from 0.585 to 0.47 and gained 0.073, which is 3.4 times the noise and broke a five week plateau. This takes the same size step again, to 0.36, holding the other four at the Week 9 best. The models score negatively on F6 so they are not used."
         }
       }
     },
@@ -646,8 +702,20 @@
             0.34,
             0.802
           ],
-          "output": null,
+          "output": 2.173743307987787,
           "basis": "One input test: Week 8 showed x5 of 0.50 is far worse. The Week 6 best with x5 moved alone to 0.340, the top in x5 of the Matern 1.5 model, which beats Matern 2.5 on F7 in the week by week test."
+        },
+        "10": {
+          "input": [
+            0.0,
+            0.2,
+            0.68,
+            0.248,
+            0.32,
+            0.802
+          ],
+          "output": null,
+          "basis": "Follows the x5 trend on a function with no noise, so every reading is trustworthy. With everything else identical, x5 of 0.50 gives 1.320, 0.355 gives 2.1315 and 0.340 gives 2.1737. Moving x5 alone to 0.320. The Week 8 result at 0.50 looked wasted at the time and is what made the direction clear."
         }
       }
     },
@@ -777,8 +845,22 @@
             0.2178,
             0.5209
           ],
-          "output": null,
+          "output": 9.9500035789995,
           "basis": "One input test: the Week 7 best with x2 moved alone from 0.0761 to 0.110. Runs with x2 at 0 or 0.004 are the weaker ones, and both Matern kernels predict a small rise for x2 up to about 0.13."
+        },
+        "10": {
+          "input": [
+            0.1399,
+            0.145,
+            0.1679,
+            0.0099,
+            0.999999,
+            0.504,
+            0.2178,
+            0.5209
+          ],
+          "output": null,
+          "basis": "Follows the only clean signal F8 has, on a function with no noise. With everything else identical, x2 of 0.0761 gives 9.94614 and 0.110 gives 9.95000. Moving x2 alone to 0.145. x5 stays at 0.999999, which all five best runs share. Gains here are in the third decimal."
         }
       }
     }

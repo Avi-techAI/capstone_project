@@ -45,18 +45,18 @@ The weekly notes record which method was used for each function and why. Leave o
 
 I also tested a small neural network surrogate (one hidden layer of 16 units) on the data behind my Week 4 query. It ranked unseen points better than my Gaussian Process on F5 and F7, but worse on F3, and it needed an ensemble of networks with different random seeds to give stable answers. I use it as a second opinion: where its gradient and my main model disagree, I take a smaller step. The scripts are `scripts/nn_check.py` and `scripts/hp_check.py`.
 
-## Best result so far (after Week 8)
+## Best result so far (after Week 9)
 
 | Function | Best output | Week found | From starting data |
 |---|---|---|---|
-| F1 | 1.70e-05 | 7 | 7.71e-16 |
+| F1 | 2.71e-05 | 9 | 7.71e-16 |
 | F2 | 0.6965 | 1 | 0.6112 |
-| F3 | -0.0140 | 8 | -0.0348 |
+| F3 | -0.013712 | 9 | -0.0348 |
 | F4 | 0.7055 | 8 | -4.0255 |
 | F5 | 8662.41 | 8 | 1088.86 |
-| F6 | -0.4142 | 4 | -0.7143 |
-| F7 | 2.1315 | 6 | 1.3650 |
-| F8 | 9.94614 | 7 | 9.5985 |
+| F6 | -0.3409 | 9 | -0.7143 |
+| F7 | 2.1737 | 9 | 1.3650 |
+| F8 | 9.95000 | 9 | 9.5985 |
 
 F5 is now 8.0 times its starting value and F1 has risen by eleven orders of magnitude. F2, F6, F7 and F8 have settled and their remaining gains are small.
 
@@ -91,6 +91,7 @@ Each week has its own file with the inputs, the outputs, what I learned and the 
 * [Week 7](weeks/Week_7_Progress.md)
 * [Week 8](weeks/Week_8_Progress.md)
 * [Week 9](weeks/Week_9_Progress.md)
+* [Week 10](weeks/Week_10_Progress.md)
 
 ## Files in this repository
 
@@ -118,6 +119,7 @@ pip install -r requirements.txt
 
 | Script | What it does | Command |
 |---|---|---|
+| `weekly_review.py` | Weekly briefing, run BEFORE choosing inputs. Tests every gain against the noise, flags trends that are running out, and lists inputs never moved near the best point | `python scripts/weekly_review.py` |
 | `visualise_progress.py` | Draws every chart in `figures/` | `python scripts/visualise_progress.py` |
 | `honest_test.py` | Tests ten model types week by week, each trained only on earlier weeks | `python scripts/honest_test.py 8` |
 | `model_benchmark.py` | Ranks the ten model types by leave one out testing and saves the top three per function | `python scripts/model_benchmark.py` |

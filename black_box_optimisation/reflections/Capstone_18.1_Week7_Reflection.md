@@ -1,6 +1,6 @@
 # Required capstone component 18.1: Week 7 reflection
 
-**Tuning my surrogate models in Week 7**
+**Week 7: tuning my models, and where they still got it wrong**
 
 ## 1. Which hyperparameters I tuned, and why
 
@@ -45,4 +45,4 @@ Real projects also have small, noisy and incomplete data. Week 7 taught me three
 - compare each prediction with the real result every week. In Week 7 the F1 curve predicted 0.000014 and gave 0.000017, about three times the old best, while F4 missed.
 - trust the real results over a well tuned model when the two disagree
 
-A tuned model is still only as good as the data and the test behind it.
+Tuning made my models better, but it did not make them right every time. In the end, the real results decide.

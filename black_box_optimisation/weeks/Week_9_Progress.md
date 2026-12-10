@@ -141,11 +141,13 @@ The F1 curve fits four points with three settings, so it fits the data almost ex
 
 | Function | Output received | Better than best so far? | New best |
 |---|---|---|---|
-| F1 | | | |
-| F2 | | | |
-| F3 | | | |
-| F4 | | | |
-| F5 | | | |
-| F6 | | | |
-| F7 | | | |
-| F8 | | | |
+| F1 | 2.71309e-05 | Yes | 2.71309e-05 |
+| F2 | 0.675652 | No | 0.696508 |
+| F3 | -0.0137118 | Yes | -0.0137118 |
+| F4 | 0.393359 | No | 0.705452 |
+| F5 | 7786.32 | No | 8662.41 |
+| F6 | -0.340877 | Yes | -0.340877 |
+| F7 | 2.17374 | Yes | 2.17374 |
+| F8 | 9.95 | Yes | 9.95 |
+
+Five of eight improved: F1, F3, F6, F7 and F8. F6 was the biggest move, breaking a five week plateau by changing x1 alone. F4 and F5 both fell back, which told me x2 of 0.334 is too low for F4 and that F5 needs x3 at the boundary.
